@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f5f7">
+<title>七里坡山楂｜山西闻喜 · 一颗滚到你面前的红果</title>
+<meta name="description" content="七里坡山楂，产自山西省运城市闻喜县郭家庄镇稷王山前沿。滚动、翻转、摸一摸，用交互的方式认识七里坡山楂的产地、品种、时令与家常吃法。">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --red:#d7001c;
+  --red-2:#ff3b30;
+  --red-deep:#7a0009;
+  --bg:#f5f5f7;
+  --bg-2:#e8e8ed;
+  --paper:#ffffff;
+  --ink:#1d1d1f;
+  --ink-2:#515154;
+  --muted:#86868b;
+  --gold:#c9a15c;
+  --gold-2:#f0cf9d;
+  --green:#4e6b3a;
+  --line:rgba(0,0,0,.08);
+  --display:"SF Pro Display","SF Pro SC","PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei",system-ui,sans-serif;
+  --body:"SF Pro Text","PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei",system-ui,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --nav-h:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--body);
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.55'/></svg>");
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit}
+img{display:block;max-width:100%}
+svg{display:block}
+::selection{background:var(--red);color:#fff5ea}
+
+/* ============ Loader ============ */
+.loader{
+  position:fixed;inset:0;z-index:2000;overflow:hidden;
+  background:
+    radial-gradient(900px 700px at 50% 38%,#e0001b 0%,#a30012 42%,#4a0007 78%,#120001 100%);
+  display:grid;place-items:center;
+  transition:transform 1s cubic-bezier(.77,0,.18,1),opacity .5s ease;
+}
+.loader::before{
+  content:"QILIPO";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-family:var(--display);font-weight:800;font-size:clamp(180px,34vw,520px);letter-spacing:-.01em;line-height:1;white-space:nowrap;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);pointer-events:none;
+}
+.loader.done{transform:translateY(-101%);opacity:0;pointer-events:none}
+.loader-inner{position:relative;z-index:2;text-align:center}
+.loader-brand{font-family:var(--display);font-weight:800;font-size:clamp(52px,9vw,124px);letter-spacing:.04em;color:#f5f5f7;line-height:1;text-shadow:0 30px 80px rgba(0,0,0,.4)}
+.loader-brand i{font-style:normal;color:var(--gold-2)}
+.loader-bar{width:min(260px,60vw);height:2px;background:rgba(255,255,255,.22);margin:30px auto 0;overflow:hidden;border-radius:2px}
+.loader-bar span{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold-2),#fff);transform-origin:left;animation:loadbar 1.3s var(--ease) forwards}
+@keyframes loadbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.loader small{display:block;margin-top:16px;font-size:11px;letter-spacing:.32em;color:rgba(255,245,234,.6)}
+
+/* ============ Custom cursor ============ */
+.cursor{
+  position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;
+  background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:9999;opacity:0;
+  transition:width .28s var(--ease),height .28s var(--ease),margin .28s var(--ease),opacity .3s;
+  display:none;
+}
+@media (hover:hover) and (pointer:fine){
+  .cursor{display:block}
+}
+.cursor.grow{width:46px;height:46px;margin:-23px 0 0 -23px}
+
+/* ============ Scroll progress ============ */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:2.5px;z-index:1200;pointer-events:none}
+.scroll-progress span{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),var(--gold));transform-origin:left;transform:scaleX(0)}
+
+/* ============ Nav ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1100;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:20px clamp(20px,4vw,56px);
+  transition:padding .35s var(--ease),background .35s,box-shadow .35s,color .35s;
+  color:var(--ink);
+}
+.nav.solid{
+  padding-top:11px;padding-bottom:11px;
+  background:rgba(245,245,247,.78);
+  backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:0 1px 0 rgba(0,0,0,.06);
+}
+.nav.on-dark{color:#f5f5f7}
+.nav.on-dark.solid{background:rgba(0,0,0,.72);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.01em;flex:none;transition:color .3s}
+.brand-dot{
+  position:relative;flex:none;width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#ff8f7b,var(--red) 52%,#7a1014);
+  box-shadow:inset -4px -5px 8px rgba(50,0,0,.4),0 4px 10px -4px rgba(120,20,20,.6);
+}
+.brand-dot::before{
+  content:"";position:absolute;top:-5px;left:52%;width:11px;height:8px;
+  transform:translateX(-50%) rotate(-26deg);
+  background:var(--green);border-radius:70% 30% 70% 30%;
+}
+.nav-links{display:flex;align-items:center;gap:clamp(16px,2.2vw,34px)}
+.nav-links a{position:relative;font-size:12.5px;letter-spacing:.02em;font-weight:500;color:rgba(0,0,0,.64);padding:7px 0;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav-links a:hover,.nav-links a.active{color:var(--ink)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav.on-dark .nav-links a{color:rgba(255,255,255,.68)}
+.nav.on-dark .nav-links a:hover,.nav.on-dark .nav-links a.active{color:#ffffff}
+.nav-meta{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.16em;color:var(--muted);white-space:nowrap}
+.nav-meta::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(193,39,45,.15)}
+.nav.on-dark .nav-meta{color:rgba(255,245,234,.56)}
+.nav.on-dark .nav-meta::before{background:var(--gold-2)}
+.menu-btn{
+  display:none;flex-direction:column;justify-content:center;gap:5px;
+  width:42px;height:42px;border-radius:12px;border:1px solid rgba(0,0,0,.12);
+  background:rgba(255,255,255,.6);cursor:pointer;padding:0 10px;flex:none;
+}
+.nav.on-dark .menu-btn{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08)}
+.menu-btn span{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .28s var(--ease),opacity .2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ============ Section dots ============ */
+.dots{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:1000;display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.dots a{display:flex;align-items:center;gap:10px;padding:3px 0}
+.dots .dot-label{font-size:11px;letter-spacing:.12em;color:var(--muted);opacity:0;transform:translateX(6px);transition:opacity .3s,transform .3s,color .3s;white-space:nowrap}
+.dots i{display:block;width:7px;height:7px;border-radius:50%;background:rgba(0,0,0,.22);transition:background .3s,transform .3s,box-shadow .3s}
+.dots a:hover .dot-label,.dots a.active .dot-label{opacity:1;transform:none}
+.dots a.active .dot-label{color:var(--ink)}
+.dots a.active i{background:var(--red);transform:scale(1.35);box-shadow:0 0 0 4px rgba(193,39,45,.16)}
+.dots.on-dark .dot-label{color:rgba(255,245,234,.7)}
+.dots.on-dark i{background:rgba(255,245,234,.35)}
+.dots.on-dark a.active i{background:var(--gold-2);box-shadow:0 0 0 4px rgba(243,201,138,.18)}
+
+/* ============ Common ============ */
+.section-tag{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.24em;color:var(--red);font-weight:700;text-transform:uppercase}
+.section-tag::before{content:"";width:28px;height:1px;background:currentColor}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 27px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:.04em;
+  cursor:pointer;border:1px solid transparent;font-family:inherit;
+  transition:transform .35s var(--ease),box-shadow .35s,background .35s,color .35s,border-color .35s;
+}
+.btn svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+.btn:hover{transform:translateY(-3px)}
+.btn--red{background:var(--red);color:#fff;box-shadow:0 18px 32px -16px rgba(215,0,28,.6)}
+.btn--red:hover{box-shadow:0 26px 40px -18px rgba(215,0,28,.66)}
+.btn--red:hover svg{transform:translateY(4px)}
+.btn--ghost{border-color:rgba(0,0,0,.16);color:var(--ink);background:rgba(255,255,255,.5);backdrop-filter:blur(6px)}
+.btn--ghost:hover{background:#fff}
+.btn--light{background:#fff;color:#000}
+
+/* ============ Hero ============ */
+.hero{
+  position:relative;height:300vh;color:#f5f5f7;
+  background:
+    radial-gradient(980px 680px at 72% 44%,rgba(215,0,28,.44),rgba(110,0,12,.1) 46%,transparent 70%),
+    radial-gradient(700px 520px at 8% 88%,rgba(255,255,255,.05),transparent 62%),
+    #000;
+}
+.hero-stage{
+  position:sticky;top:0;height:100vh;overflow:hidden;
+  display:flex;align-items:center;
+  padding:0 clamp(20px,5vw,72px);
+}
+.hero-stage::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 95% 85% at 50% 50%,transparent 55%,rgba(0,0,0,.6) 100%);
+}
+.hero-stage::after{
+  content:"";position:absolute;right:-10%;top:-48%;width:78vw;height:135vh;pointer-events:none;
+  background:conic-gradient(from 200deg at 62% 8%,transparent 0deg,rgba(255,90,70,.14) 15deg,transparent 32deg);
+  filter:blur(34px);
+}
+.hero-grid{display:none}
+.hero-bgword{
+  position:absolute;left:50%;top:54%;transform:translate(calc(-50% + var(--bgshift,0vw)),-50%);
+  font-family:var(--display);font-weight:800;font-size:clamp(210px,34vw,560px);line-height:1;letter-spacing:-.01em;
+  color:rgba(255,255,255,.035);
+  white-space:nowrap;pointer-events:none;user-select:none;z-index:0;
+}
+.hero-inner{
+  position:relative;z-index:2;width:100%;max-width:1380px;margin:0 auto;
+  display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:clamp(16px,3vw,40px);
+}
+.hero-copy{will-change:transform,opacity}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.66);font-weight:500}
+.hero-tag .pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--red-2);position:relative;flex:none}
+.hero-tag .pulse-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--red-2);animation:pulseDot 2s ease-out infinite}
+@keyframes pulseDot{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.hero-title{font-family:var(--display);font-weight:800;font-size:clamp(72px,10.8vw,172px);line-height:.98;letter-spacing:-.015em;color:#f5f5f7;margin-top:14px;text-shadow:0 30px 80px rgba(0,0,0,.6)}
+.ht-line{display:block;overflow:hidden;padding-bottom:.05em}
+.ht-inner{display:inline-block;will-change:transform}
+.hero-title .accent{background:linear-gradient(115deg,#ff8a70 0%,#ff3b30 40%,#e0001b 75%,#a60012 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 16px 46px rgba(255,60,45,.4))}
+.hero-title .en{display:inline-block;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:clamp(12px,1vw,16px);letter-spacing:.08em;color:rgba(255,255,255,.42);margin-left:clamp(10px,1.3vw,22px);transform:translateY(-.3em)}
+.hero-sub{margin-top:22px;font-size:clamp(15px,1.25vw,18px);color:rgba(255,255,255,.64);line-height:1.75;max-width:480px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-actions .btn{padding:16px 30px;font-size:15px}
+.hero .btn--red{background:#fff;color:#000;box-shadow:0 18px 46px -18px rgba(255,255,255,.35)}
+.hero .btn--red:hover{background:#f5f5f7}
+.hero .btn--ghost{border-color:rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.04)}
+.hero .btn--ghost:hover{background:rgba(255,255,255,.1)}
+.hero-meta{display:flex;align-items:center;gap:26px;margin-top:32px}
+.hero-meta div{display:flex;flex-direction:column;gap:3px}
+.hero-meta span{font-size:10.5px;letter-spacing:.12em;color:rgba(255,255,255,.4)}
+.hero-meta strong{font-family:var(--display);font-size:14px;font-weight:600;color:#f5f5f7;letter-spacing:0}
+.hero-meta i{width:1px;height:32px;background:rgba(255,255,255,.16)}
+
+.hero-fruit-wrap{
+  position:relative;display:grid;place-items:center;min-height:min(80vh,760px);
+  perspective:1500px;perspective-origin:50% 50%;
+}
+.hero-halo{
+  position:absolute;left:50%;top:50%;width:74%;aspect-ratio:1;margin:-37% 0 0 -37%;border-radius:50%;z-index:0;
+  background:radial-gradient(circle,rgba(255,45,45,.5),rgba(215,0,28,.16) 44%,transparent 70%);
+  filter:blur(26px);opacity:0;pointer-events:none;will-change:transform,opacity;
+}
+.hero-ring{
+  position:absolute;left:50%;top:50%;width:min(88%,600px);aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;border:1px solid rgba(255,255,255,.12);z-index:1;pointer-events:none;
+  box-shadow:0 0 90px rgba(255,255,255,.04),inset 0 0 90px rgba(255,255,255,.03);
+  opacity:0;transition:opacity 1s var(--ease);
+}
+.hero-ring::before{content:"";position:absolute;inset:30px;border-radius:50%;border:1px dashed rgba(255,255,255,.14)}
+.hero-ring::after{
+  content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;
+  background:var(--red-2);box-shadow:0 0 30px 8px rgba(255,59,48,.55);
+}
+.hero-fruit-wrap.arrived .hero-ring{opacity:1}
+.orbit{position:absolute;left:50%;top:50%;width:116%;aspect-ratio:1;pointer-events:none;opacity:0;z-index:2;will-change:transform,opacity;transform:translate(-50%,-50%)}
+.orbit svg{width:100%;height:100%;animation:orbitSpin 42s linear infinite}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+.orbit text{font-family:var(--body);font-size:16px;font-weight:500;letter-spacing:4px;fill:rgba(255,255,255,.42)}
+.hero-fruit{
+  position:relative;z-index:4;width:clamp(270px,min(36vw,56vh),540px);
+  transform:translate3d(44vw,0,0) rotateZ(-320deg) scale(.34);opacity:.35;
+  will-change:transform,opacity;transform-style:preserve-3d;
+  -webkit-tap-highlight-color:transparent;
+}
+.hero-fruit img{
+  width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 46px 54px rgba(0,0,0,.85)) drop-shadow(0 10px 22px rgba(0,0,0,.55)) drop-shadow(0 0 54px rgba(255,40,30,.26));
+  animation:heroBob 7s ease-in-out infinite;
+}
+@keyframes heroBob{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-14px) rotate(1.6deg)}}
+.fruit-shadow{
+  position:absolute;left:50%;bottom:3%;width:52%;height:44px;margin-left:-26%;border-radius:50%;z-index:3;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.95),rgba(0,0,0,0) 70%);
+  filter:blur(20px);opacity:0;pointer-events:none;will-change:transform,opacity;
+}
+.float-tag{
+  position:absolute;z-index:5;padding:10px 17px;border-radius:999px;font-size:12.5px;font-weight:500;letter-spacing:.04em;
+  color:#f5f5f7;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:0 20px 44px -20px rgba(0,0,0,.8);
+  opacity:0;transition:opacity .8s var(--ease);pointer-events:none;white-space:nowrap;
+}
+.float-tag::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold-2);margin-right:8px;vertical-align:1px}
+.ft1{top:9%;left:3%}
+.ft2{right:0;top:36%}
+.ft3{bottom:10%;left:9%}
+.hero-fruit-wrap.arrived .float-tag{opacity:1;animation:tagFloat 5.2s ease-in-out infinite}
+.hero-fruit-wrap.arrived .ft2{animation-delay:-1.7s}
+.hero-fruit-wrap.arrived .ft3{animation-delay:-3.1s}
+@keyframes tagFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.scroll-hint{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;
+  display:flex;align-items:center;gap:12px;font-size:11.5px;letter-spacing:.1em;color:rgba(255,255,255,.44);white-space:nowrap;
+  pointer-events:none;will-change:opacity;
+}
+.mouse{width:19px;height:31px;border:1.5px solid rgba(255,255,255,.3);border-radius:12px;position:relative;flex:none}
+.mouse i{position:absolute;left:50%;top:6px;width:3px;height:6px;border-radius:2px;background:#fff;transform:translateX(-50%);animation:wheelDot 1.7s ease-in-out infinite}
+@keyframes wheelDot{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,10px)}}
+
+/* JS 入场：hero 文案 */
+.js .hero-tag.intro-up,.js .hero-sub.intro-up,.js .hero-actions.intro-up,.js .hero-meta.intro-up{opacity:0;transform:translateY(28px)}
+.js .hero-title .ht-inner{transform:translateY(110%)}
+.js body.loaded .hero-tag.intro-up,.js body.loaded .hero-sub.intro-up,.js body.loaded .hero-actions.intro-up,.js body.loaded .hero-meta.intro-up{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.js body.loaded .hero-title .ht-inner{transform:none;transition:transform 1.15s var(--ease);transition-delay:var(--d,0s)}
+
+/* reveal */
+.js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+/* ============ Horizontal scroll: origin ============ */
+.hscroll{
+  position:relative;z-index:2;height:330vh;margin-top:-40px;border-radius:40px 40px 0 0;
+  background:#ffffff;
+  box-shadow:0 -30px 60px -30px rgba(0,0,0,.5);
+}
+.hscroll-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:96px 0 42px}
+.hscroll-stage::before{content:none}
+.hs-head,.hs-track,.hs-foot{position:relative;z-index:1}
+.hs-head{width:100%;max-width:1440px;margin:0 auto clamp(16px,2.8vh,30px);padding:0 clamp(20px,5vw,72px);display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.hs-head h2{font-family:var(--display);font-size:clamp(36px,4.6vw,72px);line-height:1.06;font-weight:800;letter-spacing:-.01em;margin-top:10px}
+.hs-head p{max-width:400px;font-size:15px;line-height:1.7;color:var(--ink-2);padding-bottom:4px}
+.hs-track{display:flex;align-items:center;gap:clamp(18px,2.2vw,34px);width:max-content;padding:0 clamp(20px,6vw,92px);will-change:transform}
+.hcard{
+  position:relative;flex:none;width:clamp(330px,40vw,660px);height:min(66vh,640px);
+  border-radius:28px;overflow:hidden;background:#000;color:#f5f5f7;
+  box-shadow:0 34px 80px -36px rgba(0,0,0,.4);
+  -webkit-tap-highlight-color:transparent;
+}
+.hcard:nth-child(even){transform:translateY(2.6vh)}
+.hcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.hcard:hover img{transform:scale(1.06)}
+.hcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 28%,rgba(0,0,0,.84) 100%)}
+.hcard-cap{
+  position:absolute;top:20px;left:20px;z-index:3;font-size:10.5px;letter-spacing:.1em;
+  padding:7px 13px;border-radius:999px;background:rgba(0,0,0,.4);color:#f5f5f7;
+  border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.hcard-body{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:clamp(24px,2.8vw,42px)}
+.hcard-num{font-family:var(--display);font-size:12px;letter-spacing:.18em;color:var(--gold-2);margin-bottom:8px;font-weight:600}
+.hcard h3{font-family:var(--display);font-size:clamp(28px,3.2vw,46px);font-weight:800;line-height:1.1;margin-bottom:10px;letter-spacing:-.01em}
+.hcard p{font-size:14.5px;line-height:1.7;color:rgba(255,255,255,.78);max-width:470px}
+.hcard--data{
+  background:
+    radial-gradient(560px 360px at 90% 8%,rgba(255,255,255,.16),transparent 60%),
+    linear-gradient(150deg,#7a0009 0%,#d7001c 55%,#8b0010 100%);
+  display:flex;flex-direction:column;justify-content:space-between;padding:clamp(26px,3vw,44px);
+  box-shadow:0 34px 80px -30px rgba(120,0,15,.55),inset 0 0 0 1px rgba(255,255,255,.12);
+}
+.hcard--data::after{display:none}
+.hcard--data .hd-top{font-size:12px;letter-spacing:.22em;color:var(--gold-2);font-weight:700}
+.hcard--data .hd-list{display:grid;gap:clamp(10px,1.6vh,18px);margin:auto 0}
+.hcard--data .hd-item{border-top:1px solid rgba(255,255,255,.22);padding-top:12px}
+.hcard--data .hd-item strong{display:block;font-family:var(--display);font-size:clamp(36px,4.6vw,68px);line-height:1.02;font-weight:800;color:#fff;letter-spacing:-.02em;text-shadow:0 16px 40px rgba(0,0,0,.25)}
+.hcard--data .hd-item strong small{font-family:var(--body);font-size:12px;font-weight:500;letter-spacing:.04em;color:rgba(255,245,235,.7);margin-left:6px}
+.hcard--data .hd-item span{display:block;font-size:12.5px;color:rgba(255,245,235,.72);margin-top:4px}
+.hcard--data .hd-foot{font-size:11px;line-height:1.7;color:rgba(255,245,235,.55)}
+.hs-foot{width:100%;max-width:1440px;margin:clamp(14px,2.4vh,28px) auto 0;padding:0 clamp(20px,5vw,72px);display:flex;align-items:center;gap:18px;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.hs-bar{flex:1;height:2px;background:rgba(0,0,0,.1);border-radius:2px;overflow:hidden;position:relative}
+.hs-bar i{position:absolute;inset:0;background:linear-gradient(90deg,var(--red),var(--gold));transform-origin:left;transform:scaleX(0)}
+.hs-count{font-family:var(--display);letter-spacing:.08em;color:var(--ink-2);white-space:nowrap}
+
+/* ============ Varieties ============ */
+.varieties{padding:clamp(90px,13vh,150px) clamp(20px,5vw,72px);background:var(--bg);position:relative;overflow:hidden}
+.varieties::before{content:none}
+.var-head,.var-grid,.var-foot{position:relative;z-index:1}
+.var-head{max-width:1360px;margin:0 auto clamp(30px,4.6vh,54px);display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
+.var-head h2{font-family:var(--display);font-size:clamp(38px,4.8vw,74px);line-height:1.06;font-weight:800;letter-spacing:-.01em;margin-top:10px}
+.var-head h2 em{font-style:normal;color:var(--red)}
+.var-hint{
+  display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.04em;color:#fff;
+  padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:var(--ink);
+  box-shadow:0 16px 34px -18px rgba(0,0,0,.45);white-space:nowrap;
+}
+.var-hint i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.7);position:relative;flex:none}
+.var-hint i::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff}
+.var-grid{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,28px);perspective:1700px}
+.var-card{
+  position:relative;display:block;width:100%;aspect-ratio:3/4.15;padding:0;border:none;background:none;
+  perspective:1200px;cursor:pointer;text-align:left;color:inherit;font-family:inherit;
+  transition:transform .25s ease-out;-webkit-tap-highlight-color:transparent;
+}
+.var-inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.var-card.flipped .var-inner{transform:rotateY(180deg)}
+.var-face{position:absolute;inset:0;border-radius:26px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 24px 50px -28px rgba(0,0,0,.32)}
+.var-front{background:#000}
+.var-front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.var-card:hover .var-front img{transform:scale(1.06)}
+.var-front::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,8,6,0) 36%,rgba(15,8,6,.86) 100%)}
+.var-front-txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(16px,2vw,26px);color:#f5f5f7}
+.var-index{font-family:var(--display);font-size:11px;letter-spacing:.18em;color:var(--gold-2);margin-bottom:6px;font-weight:600}
+.var-front h3{font-family:var(--display);font-size:clamp(26px,2.9vw,42px);font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.var-front .tagline{font-size:12.5px;color:rgba(255,255,255,.72);margin-top:5px;letter-spacing:.01em}
+.var-back{
+  transform:rotateY(180deg);
+  background:
+    radial-gradient(320px 220px at 90% 0%,rgba(255,255,255,.16),transparent 60%),
+    linear-gradient(150deg,#7a0009 0%,#d7001c 58%,#8b0010 100%);
+  color:#f5f5f7;padding:clamp(18px,2.1vw,28px);display:flex;flex-direction:column;
+}
+.var-back h3{font-family:var(--display);font-size:clamp(22px,2.2vw,30px);font-weight:800;line-height:1.15}
+.var-back .sub{font-size:10.5px;letter-spacing:.18em;color:rgba(255,240,225,.6);margin:4px 0 12px}
+.var-back p{font-size:clamp(12px,1.05vw,13.5px);line-height:1.75;color:rgba(255,255,255,.8)}
+.var-meters{display:grid;gap:9px;margin-top:auto;padding-top:14px}
+.meter{font-size:10.5px;letter-spacing:.06em;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:10px}
+.meter b{font-weight:500;flex:none;width:2.2em}
+.meter i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+.meter i::after{content:"";position:absolute;inset:0;width:var(--v);background:linear-gradient(90deg,#ffd9a0,#fff);border-radius:4px}
+.var-back .flip-hint{font-size:10px;letter-spacing:.1em;color:rgba(255,240,225,.5);margin-top:12px}
+.var-foot{max-width:1360px;margin:26px auto 0;font-size:11.5px;line-height:1.8;color:var(--muted)}
+.var-card:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:24px}
+
+/* ============ Bounce (dark) ============ */
+.bounce{position:relative;background:#000;color:#f5f5f7;overflow:hidden}
+.bounce::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(780px 640px at 72% 48%,rgba(215,0,28,.36),rgba(120,0,12,.08) 46%,transparent 68%),
+    radial-gradient(600px 500px at 6% 90%,rgba(255,255,255,.05),transparent 64%);
+}
+.bounce::after{display:none}
+.bounce-inner{
+  position:relative;z-index:2;max-width:1380px;margin:0 auto;min-height:100vh;
+  padding:clamp(94px,12vh,124px) clamp(20px,5vw,72px) 56px;
+  display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,4vw,56px);align-items:center;
+}
+.bounce-inner::before{content:none}
+.bounce-copy,.bounce-stage{position:relative;z-index:1}
+.bounce .section-tag{color:var(--gold-2)}
+.bounce-copy h2{font-family:var(--display);font-size:clamp(44px,5.4vw,86px);line-height:1.03;font-weight:800;margin-top:14px;color:#f5f5f7;letter-spacing:-.02em}
+.bounce-copy h2 em{font-style:normal;background:linear-gradient(115deg,#ffb199 0%,#ff453a 45%,#d7001c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 12px 40px rgba(255,60,45,.35))}
+.bounce-copy p{margin-top:22px;font-size:16px;line-height:1.75;color:rgba(255,255,255,.62);max-width:440px}
+.bounce-tips{list-style:none;margin-top:28px;display:grid;gap:12px;max-width:390px}
+.bounce-tips li{display:flex;align-items:center;gap:12px;font-size:13.5px;color:rgba(255,255,255,.66);border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:12px}
+.bounce-tips b{flex:none;font-weight:500;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 14px;font-size:12px;letter-spacing:.02em}
+.bounce-count{margin-top:26px;font-size:12.5px;color:rgba(255,255,255,.5);letter-spacing:.02em}
+.bounce-count span{font-family:var(--display);font-size:32px;font-weight:700;color:#fff;vertical-align:-3px;margin:0 5px;display:inline-block;min-width:.7em;text-align:center}
+.bounce-stage{position:relative;height:min(74vh,700px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage-hint{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);font-size:11px;letter-spacing:.08em;color:rgba(255,255,255,.34);white-space:nowrap;pointer-events:none}
+.bounce-glow{
+  position:absolute;left:50%;top:50%;width:min(78%,560px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,45,45,.46),rgba(215,0,28,.1) 45%,transparent 70%);
+  filter:blur(30px);pointer-events:none;animation:pulseGlow 5.5s ease-in-out infinite;
+}
+@keyframes pulseGlow{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+.bounce-ring{position:absolute;left:50%;top:50%;width:min(82%,590px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.1);transform:translate(-50%,-50%);pointer-events:none}
+.bounce-ring--2{width:min(99%,720px);border-style:dashed;opacity:.35;animation:ringSpin 46s linear infinite}
+@keyframes ringSpin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.sat{position:absolute;pointer-events:none;z-index:2;aspect-ratio:1;animation:floaty 6.4s ease-in-out infinite}
+.sat1{left:2%;top:11%;width:clamp(92px,10vw,148px)}
+.sat2{right:1%;bottom:10%;width:clamp(70px,7.6vw,112px);animation-duration:7.6s;animation-delay:-2.4s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(5deg)}}
+.sat .b-fruit,.main-wrap .b-fruit{position:relative;width:100%;height:100%}
+.main-wrap{
+  position:absolute;left:50%;top:50%;width:clamp(250px,29vw,420px);aspect-ratio:549/528;
+  transform:translate(-50%,-50%);pointer-events:none;z-index:3;
+}
+.b-fruit{
+  cursor:grab;touch-action:none;will-change:transform;pointer-events:auto;
+  filter:drop-shadow(0 40px 44px rgba(0,0,0,.75)) drop-shadow(0 0 30px rgba(255,45,40,.18));
+  -webkit-tap-highlight-color:transparent;outline:none;
+}
+.b-fruit img{width:100%;height:100%;object-fit:contain;border-radius:0;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.b-fruit.grabbing{cursor:grabbing}
+.b-fruit:focus-visible{filter:drop-shadow(0 0 0 2px var(--gold-2)) drop-shadow(0 32px 34px rgba(0,0,0,.5))}
+@media (hover:hover){
+  .b-fruit:hover img{animation:jellyHover .6s cubic-bezier(.34,1.56,.64,1)}
+}
+@keyframes jellyHover{0%{transform:scale(1)}35%{transform:scale(1.09,.9)}65%{transform:scale(.96,1.05)}100%{transform:scale(1)}}
+.particle{position:absolute;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:6;mix-blend-mode:screen;transform:translate(-50%,-50%)}
+.q-label{position:absolute;z-index:7;pointer-events:none;font-family:var(--display);font-weight:800;font-size:24px;color:#fff;white-space:nowrap;transform:translate(-50%,-50%);text-shadow:0 4px 20px rgba(0,0,0,.6)}
+
+/* ============ Recipe scroll (flip deck) ============ */
+.recipe-scroll{position:relative;height:520vh;background:#ffffff}
+.recipe-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(76px,9vh,102px) clamp(20px,5vw,72px) 34px}
+.recipe-stage::before{content:none}
+.recipe-head,.recipe-deck,.recipe-foot{position:relative;z-index:1}
+.recipe-head{width:100%;max-width:1360px;margin:0 auto clamp(12px,2.2vh,24px);display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.recipe-head h2{font-family:var(--display);font-size:clamp(32px,4vw,60px);line-height:1.06;font-weight:800;letter-spacing:-.015em;margin-top:10px}
+.recipe-head h2 em{font-style:normal;color:var(--red)}
+.recipe-nav{display:flex;gap:clamp(12px,1.8vw,26px);flex-wrap:wrap;justify-content:flex-end}
+.recipe-dot{
+  position:relative;background:none;border:none;cursor:pointer;padding:6px 0 9px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:3px;color:var(--muted);
+  transition:color .3s;-webkit-tap-highlight-color:transparent;
+}
+.recipe-dot b{font-family:var(--display);font-size:11.5px;letter-spacing:.18em;font-weight:700}
+.recipe-dot span{font-size:12.5px;letter-spacing:.03em;white-space:nowrap}
+.recipe-dot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.recipe-dot:hover{color:var(--ink-2)}
+.recipe-dot.active{color:var(--ink)}
+.recipe-dot.active::after{transform:scaleX(1)}
+.recipe-deck{position:relative;width:100%;max-width:1360px;margin:0 auto;height:min(59vh,570px);perspective:1900px;transform-style:preserve-3d}
+.r-card{
+  position:absolute;inset:0;display:grid;grid-template-columns:1.04fr 1fr;
+  background:var(--paper);border-radius:28px;overflow:hidden;
+  box-shadow:0 56px 100px -46px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.06);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  will-change:transform,opacity;transform-origin:center center;visibility:hidden;opacity:0;
+}
+.r-media{position:relative;overflow:hidden;background:#ececef;min-height:0}
+.r-media img{width:100%;height:100%;object-fit:cover}
+.r-cap{
+  position:absolute;left:20px;bottom:20px;z-index:2;font-size:10.5px;letter-spacing:.13em;
+  padding:7px 13px;border-radius:999px;background:rgba(20,10,8,.55);color:#fff5ea;
+  border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.r-body{padding:clamp(22px,2.6vw,42px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.r-top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.r-num{font-family:var(--display);font-size:13px;letter-spacing:.2em;color:var(--red);font-weight:700}
+.r-tag{font-size:11px;letter-spacing:.08em;padding:4px 11px;border-radius:999px;background:var(--bg-2);color:var(--ink-2)}
+.r-body h3{font-family:var(--display);font-size:clamp(28px,3.1vw,48px);font-weight:800;line-height:1.12;letter-spacing:-.015em;margin-bottom:10px}
+.r-desc{font-size:13.5px;color:var(--ink-2);line-height:1.8}
+.r-steps{list-style:none;margin-top:16px;display:grid;gap:8px;counter-reset:step}
+.r-steps li{position:relative;padding-left:28px;font-size:13px;line-height:1.7;color:var(--ink-2);counter-increment:step}
+.r-steps li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:0;font-family:var(--display);font-weight:700;color:var(--red);font-size:11.5px;letter-spacing:.04em}
+.r-tip{margin-top:16px;font-size:11.8px;line-height:1.65;color:var(--red-deep);background:rgba(215,0,28,.06);border-radius:10px;padding:9px 13px}
+.recipe-foot{width:100%;max-width:1360px;margin:clamp(12px,2.2vh,22px) auto 0;display:flex;align-items:center;gap:18px}
+.recipe-bar{flex:1;height:2px;background:rgba(0,0,0,.1);border-radius:2px;overflow:hidden;position:relative}
+.recipe-bar i{position:absolute;inset:0;background:linear-gradient(90deg,var(--red),var(--gold));transform-origin:left;transform:scaleX(0)}
+.recipe-hint{font-size:11px;letter-spacing:.16em;color:var(--muted);white-space:nowrap}
+
+/* ============ Ticker ============ */
+.ticker{background:linear-gradient(90deg,#8b0010,#d7001c 45%,#a30012);color:#fff;overflow:hidden;padding:20px 0;position:relative;z-index:3;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+.ticker-track{display:flex;align-items:center;gap:0;width:max-content;white-space:nowrap;animation:tickerMove 32s linear infinite;font-family:var(--display);font-weight:800;font-size:clamp(16px,1.8vw,24px);letter-spacing:.2em}
+.ticker-track span{display:inline-flex;align-items:center;gap:56px;padding-right:56px;flex:none}
+.ticker-track i{font-style:normal;color:var(--gold-2)}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ============ GI ============ */
+.gi{
+  position:relative;color:#f5f5f7;overflow:hidden;
+  background:
+    radial-gradient(920px 640px at 82% 16%,rgba(215,0,28,.5) 0%,transparent 62%),
+    linear-gradient(160deg,#260104 0%,#4a0008 50%,#120001 100%);
+  padding:clamp(86px,11vh,132px) clamp(20px,5vw,72px) clamp(70px,9vh,108px);
+}
+.gi::before{
+  content:"七里坡";position:absolute;left:-2vw;top:50%;transform:translateY(-50%);
+  font-family:var(--display);font-weight:800;font-size:clamp(190px,31vw,480px);line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.08);white-space:nowrap;pointer-events:none;
+}
+.gi-inner{position:relative;z-index:2;max-width:1360px;margin:0 auto;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(30px,5vw,84px);align-items:center}
+.gi .section-tag{color:var(--gold-2)}
+.gi h2{font-family:var(--display);font-size:clamp(38px,5vw,76px);line-height:1.06;font-weight:800;letter-spacing:-.015em;color:#fff;margin-top:14px;text-shadow:0 30px 80px rgba(0,0,0,.35)}
+.gi h2 span{background:linear-gradient(115deg,#ffe0b5,#f3c98a 50%,#e2a95f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.gi-lead{margin-top:20px;font-size:15px;line-height:1.75;color:rgba(255,255,255,.72);max-width:580px}
+.gi-grid{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:18px;overflow:hidden;gap:1px}
+.gi-grid div{background:rgba(0,0,0,.35);padding:16px 18px}
+.gi-grid span{display:block;font-size:10.5px;letter-spacing:.12em;color:rgba(255,255,255,.45);margin-bottom:4px}
+.gi-grid strong{font-family:var(--display);font-size:16px;font-weight:600;line-height:1.45;color:#fff}
+.gi-note{margin-top:20px;font-size:11.5px;line-height:1.8;color:rgba(255,255,255,.42);max-width:600px}
+.gi-right{position:relative;height:min(62vh,570px)}
+.gi-photo{position:absolute;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 34px 64px -28px rgba(0,0,0,.65);transition:transform .6s var(--ease)}
+.gi-photo img{width:100%;height:100%;object-fit:cover}
+.gi-photo--main{right:0;top:2%;width:72%;aspect-ratio:4/5;transform:rotate(3deg)}
+.gi-cutout{
+  position:absolute;left:-3%;bottom:-4%;width:54%;height:auto;z-index:3;pointer-events:none;
+  transform:rotate(-5deg);filter:drop-shadow(0 30px 44px rgba(0,0,0,.65));transition:transform .6s var(--ease);
+}
+.gi-right:hover .gi-photo--main{transform:rotate(1deg) translateY(-6px)}
+.gi-right:hover .gi-cutout{transform:rotate(-2deg) translateY(-8px)}
+.gi-seal{
+  position:absolute;left:5%;top:0;width:clamp(84px,9vw,116px);aspect-ratio:1;border-radius:50%;
+  border:2px solid var(--gold-2);color:var(--gold-2);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--display);font-weight:800;font-size:clamp(17px,1.8vw,23px);line-height:1.22;letter-spacing:.04em;text-align:center;
+  background:rgba(40,1,4,.7);transform:rotate(-9deg);z-index:4;backdrop-filter:blur(6px);
+}
+.gi-seal small{font-family:var(--body);font-size:8.5px;letter-spacing:.24em;font-weight:500;margin-top:3px;color:rgba(243,201,138,.8)}
+.gi-seal::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(243,201,138,.35)}
+
+/* ============ Footer ============ */
+.footer{background:#000;color:#86868b;padding:clamp(56px,8vh,84px) clamp(20px,5vw,72px) 34px;font-size:13px}
+.footer-inner{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:clamp(28px,4vw,64px)}
+.footer-brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:24px;font-weight:700;color:#f5f5f7;letter-spacing:.01em}
+.footer-tagline{margin-top:16px;font-family:var(--display);font-size:17px;line-height:1.6;color:#d2d2d7;max-width:330px;font-weight:500}
+.footer .btn{margin-top:24px}
+.footer h4{font-size:11px;letter-spacing:.14em;color:#86868b;font-weight:600;margin-bottom:14px;text-transform:uppercase}
+.footer-list{list-style:none;display:grid;gap:9px}
+.footer-list a{color:#a1a1a6;border-bottom:1px solid rgba(255,255,255,.12);transition:color .25s;font-size:12.5px;line-height:1.7}
+.footer-list a:hover{color:#fff}
+.footer-col p{font-size:12px;line-height:1.8;color:#6e6e73}
+.footer-bottom{max-width:1360px;margin:40px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;letter-spacing:.04em;color:#6e6e73}
+
+/* ============ Flat mode (mobile / reduced motion) ============ */
+html.flat .hero{height:auto}
+html.flat .hero-stage{position:relative;height:auto;min-height:100svh}
+html.flat .hero-fruit{transform:none!important;opacity:1!important}
+html.flat .hero-copy{transform:none!important;opacity:1!important}
+html.flat .hero-bgword{--bgshift:0vw}
+html.flat .orbit{opacity:.85!important;transform:translate(-50%,-50%) scale(1)!important}
+html.flat .hero-halo{opacity:1!important}
+html.flat .hero-ring{opacity:1!important}
+html.flat .float-tag{opacity:1!important;animation:none!important}
+html.flat .fruit-shadow{opacity:.8!important;transform:none!important}
+html.flat .scroll-hint{display:none}
+html.flat .hero-tag.intro-up,html.flat .hero-sub.intro-up,html.flat .hero-actions.intro-up,html.flat .hero-meta.intro-up,
+html.flat .hero-title .ht-inner{opacity:1!important;transform:none!important}
+html.flat .hscroll{height:auto}
+html.flat .hscroll-stage{position:relative;height:auto;padding:clamp(40px,7vh,70px) 0 50px}
+html.flat .hs-head{flex-direction:column;align-items:flex-start;gap:10px}
+html.flat .hs-track{overflow-x:auto;width:auto;transform:none!important;scroll-snap-type:x mandatory;padding-bottom:16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+html.flat .hs-track::-webkit-scrollbar{display:none}
+html.flat .hcard{scroll-snap-align:center;transform:none!important}
+html.flat .hcard:nth-child(even){transform:none!important}
+html.flat .hs-foot{display:none}
+html.flat .recipe-scroll{height:auto}
+html.flat .recipe-stage{position:relative;height:auto;overflow:visible;padding:clamp(60px,9vh,90px) 20px 60px}
+html.flat .recipe-head{flex-direction:column;align-items:flex-start;gap:12px}
+html.flat .recipe-nav,html.flat .recipe-foot{display:none}
+html.flat .recipe-deck{height:auto;display:grid;gap:22px;perspective:none}
+html.flat .r-card{position:relative;inset:auto;opacity:1!important;transform:none!important;visibility:visible!important;grid-template-columns:1fr;backface-visibility:visible}
+html.flat .r-media{aspect-ratio:16/10}
+html.flat .r-body{padding:24px}
+html.flat [data-reveal]{opacity:1!important;transform:none!important}
+
+/* ============ Responsive ============ */
+@media (max-width:1120px){
+  .dots{display:none}
+}
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr;gap:6px;padding-top:64px}
+  .hero-title{font-size:clamp(54px,15vw,96px)}
+  .hero-title .en{display:none}
+  .hero-sub{font-size:13.5px;line-height:1.8;margin-top:14px;max-width:100%}
+  .hero-actions{margin-top:16px}
+  .hero-meta{margin-top:16px;gap:16px}
+  .hero-meta strong{font-size:13px}
+  .hero-meta span{font-size:9.5px}
+  .hero-fruit-wrap{min-height:0;margin-top:-2px}
+  .hero-fruit{width:min(58vw,320px)}
+  .orbit{width:104%}
+  .float-tag{display:none}
+  .scroll-hint{bottom:14px;font-size:10.5px}
+  .bounce-inner{grid-template-columns:1fr;gap:22px;min-height:0;padding-top:96px;padding-bottom:54px}
+  .bounce-copy p{max-width:none}
+  .bounce-stage{height:min(56vh,480px)}
+  .gi-inner{grid-template-columns:1fr;gap:44px}
+  .gi-right{height:min(58vh,500px);max-width:520px;margin:0 auto;width:100%}
+  .var-grid{grid-template-columns:repeat(2,1fr);max-width:760px}
+  .var-head{flex-direction:column;align-items:flex-start;gap:14px}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .nav{padding:14px 20px}
+  .nav-meta{display:none}
+  .menu-btn{display:flex}
+  .nav-links{
+    position:absolute;top:calc(100% + 6px);left:16px;right:16px;display:none;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:rgba(255,255,255,.97);border:1px solid rgba(0,0,0,.08);border-radius:18px;padding:8px;
+    box-shadow:0 30px 60px -30px rgba(40,15,5,.5);backdrop-filter:blur(20px);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{color:var(--ink)!important;padding:13px 14px;border-radius:10px;font-size:15px}
+  .nav-links a::after{display:none}
+  .nav-links a.active{background:var(--bg-2)}
+  .hcard{width:82vw;height:min(64vh,560px)}
+  .r-body{padding:26px}
+  .footer-inner{grid-template-columns:1fr}
+  .ticker-track{font-size:12.5px;gap:30px}
+  .ticker-track span{gap:30px}
+}
+@media (max-width:640px){
+  .var-grid{grid-template-columns:1fr;max-width:340px;gap:22px}
+  .var-hint{display:none}
+  .hs-head h2{font-size:32px}
+  .bounce-copy h2{font-size:36px}
+  .gi-grid{grid-template-columns:1fr}
+  .gi-right{height:430px}
+  .gi-seal{left:0}
+  .hero-title{font-size:clamp(52px,15.5vw,80px)}
+  .hero-meta{flex-wrap:wrap;gap:10px 16px}
+  .hero-meta i{display:none}
+  .recipe-head h2{font-size:30px}
+  .b-fruit:focus-visible{filter:drop-shadow(0 32px 34px rgba(0,0,0,.5))}
+}
+@media (max-width:980px) and (max-height:720px){
+  .hero-sub{display:none}
+  .hero-fruit{width:min(46vw,220px)}
+  .hero-title{font-size:clamp(48px,13vw,72px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="loader-brand">七里坡<i>山楂</i></div>
+    <div class="loader-bar"><span></span></div>
+    <small>QILIPO HAWTHORN · 山西闻喜</small>
+  </div>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+<header class="nav on-dark" id="nav">
+  <a class="brand" href="#hero" aria-label="七里坡山楂 · 回到开头">
+    <span class="brand-dot" aria-hidden="true"></span>
+    <span>七里坡山楂</span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="主导航">
+    <a href="#origin" data-sec="origin">产地</a>
+    <a href="#varieties" data-sec="varieties">品种</a>
+    <a href="#bounce" data-sec="bounce">触感</a>
+    <a href="#recipes" data-sec="recipes">吃法</a>
+    <a href="#gi" data-sec="gi">产区名片</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:14px">
+    <span class="nav-meta">山西 · 运城 · 闻喜</span>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="dots on-dark" id="dots" aria-label="章节导航">
+  <a href="#hero" data-sec="hero"><span class="dot-label">序</span><i></i></a>
+  <a href="#origin" data-sec="origin"><span class="dot-label">产地</span><i></i></a>
+  <a href="#varieties" data-sec="varieties"><span class="dot-label">品种</span><i></i></a>
+  <a href="#bounce" data-sec="bounce"><span class="dot-label">触感</span><i></i></a>
+  <a href="#recipes" data-sec="recipes"><span class="dot-label">吃法</span><i></i></a>
+  <a href="#gi" data-sec="gi"><span class="dot-label">名片</span><i></i></a>
+</nav>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero dark" id="hero">
+    <div class="hero-stage" id="heroStage">
+      <div class="hero-bgword" id="heroBg" aria-hidden="true">QILIPO</div>
+
+      <div class="hero-inner">
+        <div class="hero-copy" id="heroCopy">
+          <div class="hero-tag intro-up" style="--d:.05s"><span class="pulse-dot" aria-hidden="true"></span>山西 · 运城 · 闻喜县郭家庄镇</div>
+          <h1 class="hero-title">
+            <span class="ht-line"><span class="ht-inner" style="--d:.15s">七里坡</span></span>
+            <span class="ht-line"><span class="ht-inner" style="--d:.27s"><span class="accent">山楂</span><em class="en">Qilipo Hawthorn</em></span></span>
+          </h1>
+          <p class="hero-sub intro-up" style="--d:.46s">一颗红果，从稷王山前沿的坡地，滚到你的面前。<br>红似玛瑙、果肉厚实，咬开是清清爽爽的酸，慢慢回甜。</p>
+          <div class="hero-actions intro-up" style="--d:.58s">
+            <button class="btn btn--red" id="rollBtn" type="button">
+              <span>让山楂滚过来</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+            </button>
+            <a class="btn btn--ghost" href="#origin">先看产地</a>
+          </div>
+          <div class="hero-meta intro-up" style="--d:.7s">
+            <div><span>农产品地理标志</span><strong>AGI2013-01-1064</strong></div>
+            <i aria-hidden="true"></i>
+            <div><span>鲜果采收期</span><strong>8月下旬 — 10月</strong></div>
+          </div>
+        </div>
+
+        <div class="hero-fruit-wrap" id="heroFruitWrap">
+          <div class="hero-halo" id="heroHalo" aria-hidden="true"></div>
+          <div class="hero-ring" aria-hidden="true"></div>
+          <div class="orbit" id="heroOrbit" aria-hidden="true">
+            <svg viewBox="0 0 600 600">
+              <defs><path id="orbitPath" d="M300,300 m-232,0 a232,232 0 1,1 464,0 a232,232 0 1,1 -464,0"/></defs>
+              <text><textPath href="#orbitPath" startOffset="0">QILIPO HAWTHORN · 山西闻喜 · 七里坡山楂 · 国家农产品地理标志 · QILIPO HAWTHORN · 山西闻喜 · 七里坡山楂 ·</textPath></text>
+            </svg>
+          </div>
+          <div class="hero-fruit" id="heroFruit">
+            <img src="assets/hero-hawthorn.webp" alt="七里坡山楂实拍抠图：一簇红润饱满的山楂果" width="497" height="621" fetchpriority="high">
+          </div>
+          <div class="fruit-shadow" id="fruitShadow" aria-hidden="true"></div>
+          <span class="float-tag ft1">红似玛瑙</span>
+          <span class="float-tag ft2">果肉厚实</span>
+          <span class="float-tag ft3">酸甜适中</span>
+        </div>
+      </div>
+
+      <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+        <span class="mouse"><i></i></span>
+        <span>向下滚动 · 让山楂滚到你面前</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ORIGIN (horizontal scroll) ================= -->
+  <section class="hscroll" id="origin">
+    <div class="hscroll-stage" id="originStage">
+      <div class="hs-head">
+        <div data-reveal>
+          <div class="section-tag">01 / 产地</div>
+          <h2>七里坡在哪里</h2>
+        </div>
+        <p data-reveal style="transition-delay:.1s">山西省运城市闻喜县郭家庄镇，稷王山前沿的丘陵坡地。沿着坡势往上，是一片接着一片的山楂园。</p>
+      </div>
+
+      <div class="hs-track" id="originTrack">
+        <article class="hcard">
+          <img src="assets/orchard-hills.webp" alt="闻喜县郭家庄镇山坡上的山楂园实拍" loading="lazy" width="1080" height="691">
+          <span class="hcard-cap">实拍 · 闻喜郭家庄镇</span>
+          <div class="hcard-body">
+            <div class="hcard-num">01 / 坡地</div>
+            <h3>长在稷王山前沿</h3>
+            <p>七里坡位于山西省运城市闻喜县郭家庄镇，地处稷王山前沿的丘陵坡地。山楂树顺着坡势铺开，通风透光，果子在枝头慢慢积攒酸香与糖分。</p>
+          </div>
+        </article>
+
+        <article class="hcard">
+          <img src="assets/picking.webp" alt="七里坡村山楂采收季，果农在果园里采摘实拍" loading="lazy" width="1200" height="800">
+          <span class="hcard-cap">实拍 · 七里坡采收季</span>
+          <div class="hcard-body">
+            <div class="hcard-num">02 / 采收</div>
+            <h3>八九月，坡上红了</h3>
+            <p>公开报道显示，七里坡山楂的鲜果采收期从 8 月下旬持续到 10 月。早、中、晚熟品种陆续成熟，采摘、分选、装筐，再走向餐桌。</p>
+          </div>
+        </article>
+
+        <article class="hcard">
+          <img src="assets/closeup.webp" alt="枝头成熟的山楂果特写实拍" loading="lazy" width="1080" height="691">
+          <span class="hcard-cap">实拍 · 闻喜山楂挂枝</span>
+          <div class="hcard-body">
+            <div class="hcard-num">03 / 果实</div>
+            <h3>红似玛瑙，果肉厚实</h3>
+            <p>果型较大、滚圆饱满，成熟时红似玛瑙；咬开是清清爽爽的酸，随后慢慢回甜。酸甜适中，是它最耐吃的部分。</p>
+          </div>
+        </article>
+
+        <article class="hcard">
+          <img src="assets/crates.webp" alt="七里坡山楂采收后装筐实拍" loading="lazy" width="1200" height="800">
+          <span class="hcard-cap">实拍 · 采收装筐</span>
+          <div class="hcard-body">
+            <div class="hcard-num">04 / 出山</div>
+            <h3>从坡地到茶几</h3>
+            <p>采摘、分选、装筐、发货。一颗山楂从七里坡的坡地出发，变成糖葫芦、热饮和冬日茶几上的一口酸甜。</p>
+          </div>
+        </article>
+
+        <article class="hcard hcard--data">
+          <div class="hd-top">产区数据 / 公开资料</div>
+          <div class="hd-list">
+            <div class="hd-item"><strong>5.1<small>万亩</small></strong><span>闻喜县山楂种植面积</span></div>
+            <div class="hd-item"><strong>9<small>个</small></strong><span>地理标志保护范围行政村</span></div>
+            <div class="hd-item"><strong>8月下旬—10月</strong><span>七里坡山楂鲜果采收期</span></div>
+          </div>
+          <div class="hd-foot">数据整理自农业农村部农产品地理标志公告及公开报道，5.1 万亩为产区数据，非单店产能。</div>
+        </article>
+      </div>
+
+      <div class="hs-foot" aria-hidden="true">
+        <span class="hs-count" id="originCount">01 / 05</span>
+        <div class="hs-bar"><i id="originBar"></i></div>
+        <span>继续滚动 · 展开产地画卷</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VARIETIES ================= -->
+  <section class="varieties" id="varieties">
+    <div class="var-head">
+      <div data-reveal>
+        <div class="section-tag">02 / 品种图鉴</div>
+        <h2>不止一种<em>酸甜</em></h2>
+      </div>
+      <div class="var-hint" data-reveal style="transition-delay:.1s"><i aria-hidden="true"></i>点击卡片 · 翻面看看</div>
+    </div>
+
+    <div class="var-grid" data-reveal>
+      <button class="var-card" type="button" aria-pressed="false">
+        <span class="var-inner">
+          <span class="var-face var-front">
+            <img src="assets/variety-dajinxing.webp" alt="大金星山楂挂果实拍" loading="lazy" width="1400" height="1050">
+            <span class="var-front-txt">
+              <span class="var-index">01 / VARIETY</span>
+              <h3>大金星</h3>
+              <span class="tagline">果点明显 · 经典品种</span>
+            </span>
+          </span>
+          <span class="var-face var-back">
+            <span>
+              <h3>大金星</h3>
+              <span class="sub">DA JIN XING</span>
+              <p>果个大，色泽深红，果点明显，是常见的鲜食与加工品种。果肉厚实，酸甜适中。</p>
+            </span>
+            <span class="var-meters">
+              <span class="meter"><b>酸度</b><i style="--v:64%"></i></span>
+              <span class="meter"><b>甜度</b><i style="--v:60%"></i></span>
+              <span class="meter"><b>果肉</b><i style="--v:82%"></i></span>
+              <span class="flip-hint">再点一下 · 翻回正面</span>
+            </span>
+          </span>
+        </span>
+      </button>
+
+      <button class="var-card" type="button" aria-pressed="false">
+        <span class="var-inner">
+          <span class="var-face var-front">
+            <img src="assets/variety-dawuleng.webp" alt="大五棱山楂挂果实拍" loading="lazy" width="1400" height="1050">
+            <span class="var-front-txt">
+              <span class="var-index">02 / VARIETY</span>
+              <h3>大五棱</h3>
+              <span class="tagline">棱线分明 · 辨识度高</span>
+            </span>
+          </span>
+          <span class="var-face var-back">
+            <span>
+              <h3>大五棱</h3>
+              <span class="sub">DA WU LENG</span>
+              <p>果面有较明显的棱线，果型饱满，在一众圆果里辨识度很高。适合鲜食，也常见于产地货源。</p>
+            </span>
+            <span class="var-meters">
+              <span class="meter"><b>酸度</b><i style="--v:68%"></i></span>
+              <span class="meter"><b>甜度</b><i style="--v:56%"></i></span>
+              <span class="meter"><b>果肉</b><i style="--v:84%"></i></span>
+              <span class="flip-hint">再点一下 · 翻回正面</span>
+            </span>
+          </span>
+        </span>
+      </button>
+
+      <button class="var-card" type="button" aria-pressed="false">
+        <span class="var-inner">
+          <span class="var-face var-front">
+            <img src="assets/variety-qiyuehong.webp" alt="七里坡七月红山楂实拍" loading="lazy" width="800" height="1067">
+            <span class="var-front-txt">
+              <span class="var-index">03 / VARIETY</span>
+              <h3>七月红</h3>
+              <span class="tagline">早熟品种 · 产区报道常见</span>
+            </span>
+          </span>
+          <span class="var-face var-back">
+            <span>
+              <h3>七月红</h3>
+              <span class="sub">QI YUE HONG</span>
+              <p>早熟山楂品种。当地公开报道称其为“早熟山楂七月红”，比常见品种更早上市，为山楂季打头阵。</p>
+            </span>
+            <span class="var-meters">
+              <span class="meter"><b>酸度</b><i style="--v:62%"></i></span>
+              <span class="meter"><b>甜度</b><i style="--v:64%"></i></span>
+              <span class="meter"><b>果肉</b><i style="--v:76%"></i></span>
+              <span class="flip-hint">再点一下 · 翻回正面</span>
+            </span>
+          </span>
+        </span>
+      </button>
+
+      <button class="var-card" type="button" aria-pressed="false">
+        <span class="var-inner">
+          <span class="var-face var-front">
+            <img src="assets/variety-tianhongzi.webp" alt="红润山楂果特写实拍" loading="lazy" width="553" height="691">
+            <span class="var-front-txt">
+              <span class="var-index">04 / VARIETY</span>
+              <h3>甜红子</h3>
+              <span class="tagline">偏甜口 · 适合鲜食</span>
+            </span>
+          </span>
+          <span class="var-face var-back">
+            <span>
+              <h3>甜红子</h3>
+              <span class="sub">TIAN HONG ZI</span>
+              <p>酸甜比偏甜，适合直接鲜食，也适合搭配酸奶、燕麦做早餐碗。怕酸的朋友可以从它开始。</p>
+            </span>
+            <span class="var-meters">
+              <span class="meter"><b>酸度</b><i style="--v:46%"></i></span>
+              <span class="meter"><b>甜度</b><i style="--v:80%"></i></span>
+              <span class="meter"><b>果肉</b><i style="--v:78%"></i></span>
+              <span class="flip-hint">再点一下 · 翻回正面</span>
+            </span>
+          </span>
+        </span>
+      </button>
+    </div>
+
+    <p class="var-foot">品种图片整理自产区相关实拍与公开报道，部分品种图仅作示意；果型、色泽、口感会因年份、地块与批次不同而变化，以实际产品为准。</p>
+  </section>
+
+  <!-- ================= BOUNCE ================= -->
+  <section class="bounce dark" id="bounce">
+    <div class="bounce-inner">
+      <div class="bounce-copy" data-reveal>
+        <div class="section-tag">03 / 触感</div>
+        <h2>Q 弹，<br>是它的<em>另一种打开方式</em></h2>
+        <p>隔着屏幕，其实也能摸到一颗好山楂：红润、饱满、果肉厚实。把鼠标移到山楂上，轻轻点一下，它还会弹。</p>
+        <ul class="bounce-tips">
+          <li><b>悬停</b>轻轻一颤，像捏了一下刚洗好的果子</li>
+          <li><b>点击</b>Q 弹跳一下，还会溅出小果点</li>
+          <li><b>拖动</b>把山楂推着滚，松手它会弹回原位</li>
+        </ul>
+        <div class="bounce-count">已经被弹了 <span id="bounceCount">0</span> 下</div>
+      </div>
+
+      <div class="bounce-stage" id="bounceStage">
+        <div class="bounce-glow" aria-hidden="true"></div>
+        <div class="bounce-ring bounce-ring--2" aria-hidden="true"></div>
+        <div class="bounce-ring" aria-hidden="true"></div>
+
+        <div class="sat sat1">
+          <div class="b-fruit" data-bouncy role="button" tabindex="0" aria-label="点一下这碗山楂">
+            <img src="assets/bowl-hawthorn.webp" alt="一碗七里坡山楂实拍抠图" width="540" height="545" loading="lazy">
+          </div>
+        </div>
+        <div class="sat sat2">
+          <div class="b-fruit" data-bouncy role="button" tabindex="0" aria-label="点一下旁边的小山楂">
+            <img src="assets/hero-hawthorn.webp" alt="一簇七里坡山楂实拍抠图" width="497" height="621" loading="lazy">
+          </div>
+        </div>
+
+        <div class="main-wrap">
+          <div class="b-fruit main" id="mainFruit" data-bouncy role="button" tabindex="0" aria-label="拖动或点击这簇山楂">
+            <img src="assets/leaf-cluster.webp" alt="带叶的七里坡山楂实拍抠图" width="549" height="528" loading="lazy">
+          </div>
+        </div>
+
+        <div class="stage-hint" aria-hidden="true">按住山楂，拖一拖 · 松手看它弹回去</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RECIPES (scroll-flip cards) ================= -->
+  <section class="recipe-scroll" id="recipes">
+    <div class="recipe-stage" id="recipeStage">
+      <div class="recipe-head">
+        <div data-reveal>
+          <div class="section-tag">04 / 家常吃法</div>
+          <h2>一颗山楂，<em>翻</em>出四种吃法</h2>
+        </div>
+        <div class="recipe-nav" id="recipeNav" role="tablist" aria-label="吃法切换">
+          <button class="recipe-dot active" type="button" data-i="0"><b>01</b><span>自制糖葫芦</span></button>
+          <button class="recipe-dot" type="button" data-i="1"><b>02</b><span>苹果热饮</span></button>
+          <button class="recipe-dot" type="button" data-i="2"><b>03</b><span>陈皮饮</span></button>
+          <button class="recipe-dot" type="button" data-i="3"><b>04</b><span>酸奶碗</span></button>
+        </div>
+      </div>
+
+      <div class="recipe-deck" id="recipeDeck">
+        <article class="r-card" data-i="0">
+          <div class="r-media">
+            <img src="assets/tanghulu.webp" alt="红亮糖衣包裹的山楂糖葫芦实拍" loading="lazy" width="691" height="888">
+            <span class="r-cap">实拍 · 糖葫芦</span>
+          </div>
+          <div class="r-body">
+            <div class="r-top"><span class="r-num">01</span><span class="r-tag">甜脆上瘾</span></div>
+            <h3>自制糖葫芦</h3>
+            <p class="r-desc">糖壳“咔”一声裂开，是冬天很治愈的声音。新手也能一次成功。</p>
+            <ol class="r-steps">
+              <li>山楂洗净擦干、去核穿串，表面不能有水。</li>
+              <li>冰糖 250g + 水 125g，小火熬到微黄、泡泡变密。</li>
+              <li>快速裹薄糖，放油纸或烤网上室温定型 5—10 分钟。</li>
+            </ol>
+            <div class="r-tip">糖浆很烫，小朋友远离灶台；做好的糖葫芦当天吃口感更好。</div>
+          </div>
+        </article>
+
+        <article class="r-card" data-i="1">
+          <div class="r-media">
+            <img src="assets/hotdrink.webp" alt="山楂苹果热饮实拍" loading="lazy" width="1000" height="1305">
+            <span class="r-cap">实拍 · 苹果山楂热饮</span>
+          </div>
+          <div class="r-body">
+            <div class="r-top"><span class="r-num">02</span><span class="r-tag">暖冬热饮</span></div>
+            <h3>山楂苹果热饮</h3>
+            <p class="r-desc">苹果的甜能中和一部分酸，煮出来更像一壶果茶。</p>
+            <ol class="r-steps">
+              <li>山楂干 5—6 片，苹果半个切块。</li>
+              <li>加水 400ml，小火煮 10 分钟。</li>
+              <li>喜欢甜一点，可以加一小块冰糖。</li>
+            </ol>
+            <div class="r-tip">按个人口味调整浓淡；山楂本身偏酸，胃敏感的朋友少量喝、别空腹。</div>
+          </div>
+        </article>
+
+        <article class="r-card" data-i="2">
+          <div class="r-media">
+            <img src="assets/teacup.webp" alt="一杯冒着热气的山楂茶饮实拍" loading="lazy" width="719" height="1193">
+            <span class="r-cap">实拍示意 · 山楂茶饮</span>
+          </div>
+          <div class="r-body">
+            <div class="r-top"><span class="r-num">03</span><span class="r-tag">清爽解腻</span></div>
+            <h3>山楂陈皮饮</h3>
+            <p class="r-desc">陈皮的香气比较明显，酸甜爽口，适合饭后慢慢喝。</p>
+            <ol class="r-steps">
+              <li>山楂干 5 片，陈皮一小瓣。</li>
+              <li>热水冲泡，盖盖焖 5 分钟。</li>
+              <li>温热饮用，可续水一两次。</li>
+            </ol>
+            <div class="r-tip">陈皮不宜多放，一小瓣就够；配图为茶饮实拍示意。</div>
+          </div>
+        </article>
+
+        <article class="r-card" data-i="3">
+          <div class="r-media">
+            <img src="assets/yogurt.webp" alt="酸奶水果燕麦碗实拍" loading="lazy" width="500" height="741">
+            <span class="r-cap">搭配示意 · 酸奶碗</span>
+          </div>
+          <div class="r-body">
+            <div class="r-top"><span class="r-num">04</span><span class="r-tag">早餐加餐</span></div>
+            <h3>山楂酸奶碗</h3>
+            <p class="r-desc">无糖酸奶 + 山楂干碎 + 香蕉或燕麦，拌一拌就能吃。</p>
+            <ol class="r-steps">
+              <li>山楂干切碎一点，酸味会更均匀。</li>
+              <li>酸奶铺底，放上香蕉片或燕麦。</li>
+              <li>撒上山楂干碎，拌匀即可。</li>
+            </ol>
+            <div class="r-tip">配图为酸奶碗搭配示意；小朋友食用请去核并由大人看护。</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="recipe-foot" aria-hidden="true">
+        <div class="recipe-bar"><i id="recipeBar"></i></div>
+        <span class="recipe-hint">继续滚动 · 翻开下一张</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker dark" aria-hidden="true">
+    <div class="ticker-track">
+      <span>七里坡山楂 <i>✦</i> 国家农产品地理标志 AGI2013-01-1064 <i>✦</i> 山西 · 运城 · 闻喜 <i>✦</i> 8月下旬—10月采收 <i>✦</i> 红似玛瑙 · 果肉厚实 · 酸甜适中 <i>✦</i></span>
+      <span>七里坡山楂 <i>✦</i> 国家农产品地理标志 AGI2013-01-1064 <i>✦</i> 山西 · 运城 · 闻喜 <i>✦</i> 8月下旬—10月采收 <i>✦</i> 红似玛瑙 · 果肉厚实 · 酸甜适中 <i>✦</i></span>
+    </div>
+  </div>
+
+  <!-- ================= GI ================= -->
+  <section class="gi dark" id="gi">
+    <div class="gi-inner">
+      <div data-reveal>
+        <div class="section-tag">05 / 产区名片</div>
+        <h2>地理标志，<br>是产区的<span>共同名字</span></h2>
+        <p class="gi-lead">2013 年，农业部公告将“七里坡山楂”登记为农产品地理标志，保护范围为闻喜县郭家庄镇稷王山前沿的 9 个行政村。</p>
+        <div class="gi-grid">
+          <div><span>登记号</span><strong>AGI2013-01-1064</strong></div>
+          <div><span>登记年份</span><strong>2013 年</strong></div>
+          <div><span>证书持有人</span><strong>闻喜县半山腰山楂种植专业合作社</strong></div>
+          <div><span>保护范围</span><strong>郭家庄镇稷王山前沿 9 个行政村</strong></div>
+          <div><span>鲜果采收期</span><strong>8 月下旬 — 10 月</strong></div>
+          <div><span>闻喜县种植面积</span><strong>约 5.1 万亩</strong></div>
+        </div>
+        <p class="gi-note">地理标志保护的是产区公共品牌，商家自身的认证、检测报告与用标授权以实际证书为准。本页为产区与产品介绍，普通食品不作疾病预防、治疗或保健功能宣称。</p>
+      </div>
+
+      <div class="gi-right" data-reveal style="transition-delay:.12s">
+        <div class="gi-photo gi-photo--main"><img src="assets/crates.webp" alt="七里坡山楂采收装筐实拍" loading="lazy" width="1200" height="800"></div>
+        <img class="gi-cutout" src="assets/bowl-hawthorn.webp" alt="一碗七里坡山楂实拍抠图" width="540" height="545" loading="lazy">
+        <div class="gi-seal">七里坡<br>山楂<small>山西 · 闻喜</small></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer dark" id="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand"><span class="brand-dot" aria-hidden="true"></span>七里坡山楂</div>
+      <p class="footer-tagline">一颗红果，从稷王山前沿的坡地，滚到你的面前。</p>
+      <a class="btn btn--light" href="#hero">回到开头 ↑</a>
+    </div>
+    <div class="footer-col">
+      <h4>资料与图片来源</h4>
+      <ul class="footer-list">
+        <li><a href="https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=4802#1" target="_blank" rel="noopener">农业部公告：2013年第一批农产品地理标志产品公告信息</a></li>
+        <li><a href="https://yc.sxrb.com/GB/314553/10241859.html#1" target="_blank" rel="noopener">山西日报运城频道：闻喜县七里长坡红“丰”景</a></li>
+        <li><a href="https://finance.sina.com.cn/roll/2024-09-06/doc-incnfpne8003487.shtml#1" target="_blank" rel="noopener">新浪财经：山西闻喜早熟山楂上市，5万余亩山楂聚势成链</a></li>
+        <li><a href="https://finance.sina.cn/2026-02-10/detail-inhmiaek4671315.d.html?vt=4#1" target="_blank" rel="noopener">食品广告合规提示：“疗效宣传”触红线</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>页面说明</h4>
+      <p>页面图片整理自运城市人民政府网、搜狐新闻、山西日报、一亩田、百度百科及花瓣网等公开素材，山楂抠图与糖葫芦、热饮、酸奶碗等配图均为公开网络实拍或示意；版权归原作者所有，仅用于方案演示，正式上线或商用前请替换为自有或已获授权的图片。</p>
+      <p style="margin-top:10px">产区与地理标志信息整理自公开资料，具体以官方登记及实际证书为准。</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 七里坡山楂 · 山西闻喜</span>
+    <span>SCROLL · ROLL · BOUNCE</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var docEl = document.documentElement;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var easeOutCubic = function (t) { return 1 - Math.pow(1 - t, 3); };
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mqMobile = window.matchMedia('(max-width: 860px)');
+  var flat = mqMobile.matches || reduceMotion;
+
+  /* ---------- Loader ---------- */
+  var loader = $('#loader');
+  var loadDone = false;
+  function finishLoad() {
+    if (loadDone) return;
+    loadDone = true;
+    document.body.classList.add('loaded');
+    if (loader) {
+      loader.classList.add('done');
+      setTimeout(function () { if (loader && loader.parentNode) loader.parentNode.removeChild(loader); }, 1100);
+    }
+  }
+  if (document.readyState === 'complete') {
+    setTimeout(finishLoad, reduceMotion ? 80 : 900);
+  } else {
+    window.addEventListener('load', function () { setTimeout(finishLoad, reduceMotion ? 80 : 950); });
+  }
+  setTimeout(finishLoad, 3000);
+
+  /* ---------- Elements ---------- */
+  var nav = $('#nav');
+  var navLinks = $('#navLinks');
+  var menuBtn = $('#menuBtn');
+  var navLinksAll = $$('.nav-links a');
+  var dots = $('#dots');
+  var dotItems = $$('.dots a');
+  var progressEl = $('#scrollProgress');
+
+  var heroSec = $('#hero');
+  var heroStage = $('#heroStage');
+  var heroCopy = $('#heroCopy');
+  var heroFruit = $('#heroFruit');
+  var heroShadow = $('#fruitShadow');
+  var heroHalo = $('#heroHalo');
+  var heroOrbit = $('#heroOrbit');
+  var heroBg = $('#heroBg');
+  var heroFruitWrap = $('#heroFruitWrap');
+  var scrollHint = $('#scrollHint');
+  var rollBtn = $('#rollBtn');
+
+  var originSec = $('#origin');
+  var originStage = $('#originStage');
+  var originTrack = $('#originTrack');
+  var originBar = $('#originBar');
+  var originCount = $('#originCount');
+  var originCards = $$('.hcard', originTrack);
+
+  var recipeSec = $('#recipes');
+  var recipeStage = $('#recipeStage');
+  var recipeDeck = $('#recipeDeck');
+  var recipeCards = $$('.r-card', recipeDeck);
+  var recipeBar = $('#recipeBar');
+  var recipeDots = $$('.recipe-dot', $('#recipeNav'));
+
+  var bounceSec = $('#bounce');
+  var footer = $('#footer');
+  var sections = [heroSec, originSec, $('#varieties'), bounceSec, recipeSec, $('#gi')];
+  var sectionIds = ['hero', 'origin', 'varieties', 'bounce', 'recipes', 'gi'];
+  var darkEls = $$('.dark');
+
+  var vw = window.innerWidth, vh = window.innerHeight;
+  var docHeight = 1;
+
+  function measure() {
+    vw = window.innerWidth;
+    vh = window.innerHeight;
+    docHeight = Math.max(1, docEl.scrollHeight - vh);
+  }
+
+  /* ---------- Flat mode (mobile / reduced motion) ---------- */
+  function clearPinned() {
+    if (heroFruit) heroFruit.style.cssText = '';
+    if (heroCopy) { heroCopy.style.transform = ''; heroCopy.style.opacity = ''; }
+    if (heroBg) heroBg.style.setProperty('--bgshift', '0vw');
+    if (heroHalo) { heroHalo.style.opacity = ''; heroHalo.style.transform = ''; }
+    if (heroOrbit) { heroOrbit.style.opacity = ''; heroOrbit.style.transform = ''; }
+    if (heroShadow) { heroShadow.style.opacity = ''; heroShadow.style.transform = ''; }
+    if (scrollHint) scrollHint.style.opacity = '';
+    if (heroFruitWrap) heroFruitWrap.classList.remove('arrived');
+    if (originTrack) originTrack.style.transform = '';
+    if (originBar) originBar.style.transform = '';
+    recipeCards.forEach(function (card) {
+      card.style.transform = ''; card.style.opacity = ''; card.style.visibility = ''; card.style.zIndex = '';
+      card.classList.remove('is-current');
+    });
+    if (recipeBar) recipeBar.style.transform = '';
+  }
+
+  function setFlat() {
+    flat = mqMobile.matches || reduceMotion;
+    docEl.classList.toggle('flat', flat);
+    if (flat) {
+      clearPinned();
+    }
+    measure();
+  }
+  if (mqMobile.addEventListener) mqMobile.addEventListener('change', setFlat);
+  else if (mqMobile.addListener) mqMobile.addListener(setFlat);
+  window.addEventListener('resize', function () { measure(); });
+  setFlat();
+
+  /* ---------- Nav / menu ---------- */
+  if (menuBtn) {
+    menuBtn.addEventListener('click', function () {
+      var open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+    });
+  }
+  navLinksAll.forEach(function (a) {
+    a.addEventListener('click', function () {
+      navLinks.classList.remove('open');
+      if (menuBtn) { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', '打开导航菜单'); }
+    });
+  });
+
+  /* ---------- Custom cursor ---------- */
+  var cursor = $('#cursor');
+  var cursorX = -100, cursorY = -100, cursorTX = -100, cursorTY = -100;
+  var finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if (finePointer && cursor) {
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      cursorTX = e.clientX; cursorTY = e.clientY;
+      cursor.style.opacity = '1';
+    });
+    document.addEventListener('pointerover', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('a, button, [data-bouncy], .var-card, .r-card, .hcard') : null;
+      cursor.classList.toggle('grow', !!t);
+    });
+    document.addEventListener('pointerleave', function () { cursor.style.opacity = '0'; });
+  }
+
+  /* ---------- Hero pointer tilt ---------- */
+  var pointer = { x: 0, y: 0, tx: 0, ty: 0, active: false };
+  if (heroStage) {
+    heroStage.addEventListener('pointermove', function (e) {
+      if (flat || e.pointerType === 'touch') return;
+      var r = heroStage.getBoundingClientRect();
+      pointer.tx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2, -1, 1);
+      pointer.ty = clamp(((e.clientY - r.top) / r.height - 0.5) * 2, -1, 1);
+      pointer.active = true;
+    });
+    heroStage.addEventListener('pointerleave', function () { pointer.active = false; });
+  }
+
+  /* ---------- Pin progress state ---------- */
+  var heroP = 0, originP = 0, recipeP = 0;
+  var smooth = { hero: 0, origin: 0, recipe: 0 };
+
+  function rawProgress(sec) {
+    if (!sec) return 0;
+    var r = sec.getBoundingClientRect();
+    var extra = sec.offsetHeight - vh;
+    if (extra <= 0) return 0;
+    return clamp(-r.top / extra, 0, 1);
+  }
+
+  function applyHero(p) {
+    var q = easeOutCubic(clamp(p / 0.62, 0, 1));
+    var extra = clamp((p - 0.62) / 0.38, 0, 1);
+    var tx = (1 - q) * 44;
+    var rot = (1 - q) * -320;
+    var sc = 0.34 + 0.66 * q + extra * 0.05;
+    var tiltX = pointer.active ? (-pointer.y * 9) : 0;
+    var tiltY = pointer.active ? (pointer.x * 11) : 0;
+
+    heroFruit.style.transform = 'translate3d(' + tx.toFixed(3) + 'vw, 0, 0) rotateX(' + tiltX.toFixed(2) + 'deg) rotateY(' + tiltY.toFixed(2) + 'deg) rotateZ(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
+    heroFruit.style.opacity = (0.35 + 0.65 * Math.min(1, q * 2.4)).toFixed(3);
+
+    if (heroShadow) {
+      heroShadow.style.opacity = (q * 0.9).toFixed(3);
+      heroShadow.style.transform = 'translate3d(' + tx.toFixed(3) + 'vw, 0, 0) scale(' + (0.55 + 0.45 * q + extra * 0.08).toFixed(3) + ')';
+    }
+    if (heroHalo) {
+      heroHalo.style.opacity = (q * 0.95).toFixed(3);
+      heroHalo.style.transform = 'scale(' + (0.55 + 0.45 * q + extra * 0.06).toFixed(3) + ')';
+    }
+    if (heroOrbit) {
+      heroOrbit.style.opacity = (q * 0.95).toFixed(3);
+      heroOrbit.style.transform = 'translate(-50%,-50%) scale(' + (0.72 + 0.28 * q).toFixed(3) + ')';
+    }
+    if (heroBg) {
+      heroBg.style.setProperty('--bgshift', ((1 - q) * -7).toFixed(2) + 'vw');
+    }
+    if (heroCopy) {
+      var copyFade = 1 - clamp((p - 0.8) / 0.2, 0, 1);
+      heroCopy.style.opacity = copyFade.toFixed(3);
+      heroCopy.style.transform = 'translate3d(0,' + (-p * 34).toFixed(2) + 'px,0)';
+    }
+    if (scrollHint) scrollHint.style.opacity = (1 - clamp(p / 0.1, 0, 1)).toFixed(3);
+    heroFruitWrap.classList.toggle('arrived', q > 0.93);
+  }
+
+  function applyOrigin(p) {
+    var max = Math.max(0, originTrack.scrollWidth - originStage.clientWidth);
+    originTrack.style.transform = 'translate3d(' + (-p * max).toFixed(2) + 'px, 0, 0)';
+    if (originBar) originBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    if (originCount) {
+      var idx = Math.min(originCards.length, Math.max(1, Math.floor(p * originCards.length) + 1));
+      originCount.textContent = '0' + idx + ' / 0' + originCards.length;
+    }
+  }
+
+  function applyRecipe(p) {
+    var n = recipeCards.length;
+    var pos = p * n;
+    var activeIdx = Math.min(n - 1, Math.max(0, Math.floor(pos + 0.28)));
+    recipeCards.forEach(function (card, i) {
+      var enter = clamp((pos - i + 0.30) / 0.30, 0, 1);
+      var exit = (i === n - 1) ? 0 : clamp((pos - i - 0.72) / 0.28, 0, 1);
+      var x = (1 - enter) * 62 - exit * 62;
+      var ry = (1 - enter) * 76 + exit * -76;
+      var sc = 0.92 + 0.08 * enter - exit * 0.08;
+      var op = Math.min(enter, 1 - exit);
+      card.style.transform = 'translate3d(' + x.toFixed(2) + '%, 0, ' + (-90 * (1 - enter) - 110 * exit).toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+      card.style.opacity = op.toFixed(3);
+      card.style.visibility = op < 0.02 ? 'hidden' : 'visible';
+      card.style.zIndex = String(i);
+      card.classList.toggle('is-current', i === activeIdx);
+    });
+    if (recipeBar) recipeBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    recipeDots.forEach(function (btn, i) {
+      var on = i === activeIdx;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  /* ---------- Recipe nav buttons ---------- */
+  recipeDots.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var i = parseInt(btn.getAttribute('data-i'), 10) || 0;
+      var n = recipeCards.length;
+      if (flat) {
+        var card = recipeCards[i];
+        if (card && card.scrollIntoView) card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        return;
+      }
+      var extra = recipeSec.offsetHeight - vh;
+      var targetP = (i + 0.1) / n;
+      window.scrollTo({ top: recipeSec.offsetTop + targetP * extra, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* ---------- Hero "roll" button ---------- */
+  if (rollBtn) {
+    rollBtn.addEventListener('click', function () {
+      if (flat) {
+        window.scrollTo({ top: originSec.offsetTop, behavior: reduceMotion ? 'auto' : 'smooth' });
+        return;
+      }
+      var extra = heroSec.offsetHeight - vh;
+      window.scrollTo({ top: heroSec.offsetTop + extra * 0.63, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ---------- Varieties flip cards ---------- */
+  $$('.var-card').forEach(function (card) {
+    card.addEventListener('click', function () {
+      var flipped = card.classList.toggle('flipped');
+      card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+    });
+    card.addEventListener('pointermove', function (e) {
+      if (flat || e.pointerType !== 'mouse') return;
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = 'translateY(-6px) rotateX(' + (-py * 8).toFixed(2) + 'deg) rotateY(' + (px * 10).toFixed(2) + 'deg)';
+    });
+    card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+  });
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = $$('[data-reveal]');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -7% 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- Bounce playground ---------- */
+  (function initBounce() {
+    var stage = $('#bounceStage');
+    var main = $('#mainFruit');
+    if (!stage || !main) return;
+    var countEl = $('#bounceCount');
+    var count = 0;
+
+    function bump(n) {
+      count += n;
+      if (countEl) countEl.textContent = String(count);
+    }
+
+    function relCenter(el) {
+      var sr = stage.getBoundingClientRect();
+      var er = el.getBoundingClientRect();
+      return { x: er.left - sr.left + er.width / 2, y: er.top - sr.top + er.height / 2 };
+    }
+
+    function burst(cx, cy) {
+      for (var i = 0; i < 12; i++) {
+        var p = document.createElement('i');
+        p.className = 'particle';
+        var a = Math.random() * Math.PI * 2;
+        var dist = 56 + Math.random() * 120;
+        var size = 6 + Math.random() * 9;
+        p.style.left = cx + 'px';
+        p.style.top = cy + 'px';
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.background = Math.random() > 0.45 ? '#ffd9a0' : '#ff6a58';
+        stage.appendChild(p);
+        var anim = p.animate([
+          { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+          { transform: 'translate(calc(-50% + ' + (Math.cos(a) * dist).toFixed(1) + 'px), calc(-50% + ' + (Math.sin(a) * dist).toFixed(1) + 'px)) scale(.25)', opacity: 0 }
+        ], { duration: 620 + Math.random() * 420, easing: 'cubic-bezier(.15,.7,.3,1)' });
+        anim.onfinish = function () { if (p.parentNode) p.parentNode.removeChild(p); };
+      }
+    }
+
+    function qLabel(cx, cy) {
+      var l = document.createElement('span');
+      l.className = 'q-label';
+      l.textContent = 'Q弹!';
+      l.style.left = cx + 'px';
+      l.style.top = (cy - 40) + 'px';
+      stage.appendChild(l);
+      var anim = l.animate([
+        { transform: 'translate(-50%,-50%) scale(.6)', opacity: 0 },
+        { transform: 'translate(-50%,-110%) scale(1.15)', opacity: 1, offset: 0.3 },
+        { transform: 'translate(-50%,-160%) scale(1)', opacity: 0 }
+      ], { duration: 850, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      anim.onfinish = function () { if (l.parentNode) l.parentNode.removeChild(l); };
+    }
+
+    function wabounce(el) {
+      var c = relCenter(el);
+      var anim = el.animate([
+        { transform: 'scale(1,1)' },
+        { transform: 'scale(1.12,.85) translateY(7px)', offset: 0.18 },
+        { transform: 'scale(.94,1.08) translateY(-10px)', offset: 0.42 },
+        { transform: 'scale(1.04,.96) translateY(0)', offset: 0.66 },
+        { transform: 'scale(.99,1.01)', offset: 0.84 },
+        { transform: 'scale(1,1)' }
+      ], { duration: 700, easing: 'cubic-bezier(.3,.7,.2,1)' });
+      bump(1);
+      burst(c.x, c.y);
+      qLabel(c.x, c.y);
+    }
+
+    /* satellites & keyboard */
+    $$('[data-bouncy]', stage).forEach(function (el) {
+      if (el === main) return;
+      el.addEventListener('click', function () { wabounce(el); });
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wabounce(el); }
+      });
+    });
+
+    /* main spring */
+    var st = { x: 0, y: 0, vx: 0, vy: 0, rot: 0, vrot: 0, dragging: false, moved: 0, downX: 0, downY: 0, startX: 0, startY: 0, tx: 0, ty: 0, pid: null };
+    var tilt = { x: 0, y: 0, tx: 0, ty: 0 };
+
+    function limits() {
+      var sr = stage.getBoundingClientRect();
+      return { x: Math.min(sr.width * 0.26, 190), y: Math.min(sr.height * 0.25, 150) };
+    }
+
+    function centerMain() {
+      var c = relCenter(main);
+      bump(1);
+      burst(c.x, c.y);
+      qLabel(c.x, c.y);
+      st.vy -= 13 + Math.random() * 4;
+      st.vx += (Math.random() - 0.5) * 9;
+      st.vrot += (Math.random() - 0.5) * 10;
+    }
+
+    main.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      st.dragging = true; st.moved = 0;
+      st.pid = e.pointerId;
+      st.downX = e.clientX; st.downY = e.clientY;
+      st.startX = st.x; st.startY = st.y;
+      st.tx = st.x; st.ty = st.y;
+      try { main.setPointerCapture(e.pointerId); } catch (err) {}
+      main.classList.add('grabbing');
+    });
+    main.addEventListener('pointermove', function (e) {
+      if (!st.dragging) return;
+      var dx = e.clientX - st.downX, dy = e.clientY - st.downY;
+      st.moved = Math.max(st.moved, Math.hypot(dx, dy));
+      var lim = limits();
+      st.tx = clamp(st.startX + dx, -lim.x, lim.x);
+      st.ty = clamp(st.startY + dy, -lim.y, lim.y);
+    });
+    function releasePointer(e) {
+      if (!st.dragging) return;
+      st.dragging = false;
+      main.classList.remove('grabbing');
+      try { if (st.pid !== null) main.releasePointerCapture(st.pid); } catch (err) {}
+      st.pid = null;
+      if (st.moved < 8) {
+        centerMain();
+      } else {
+        st.vx = clamp(st.vx, -26, 26);
+        st.vy = clamp(st.vy, -26, 26);
+      }
+    }
+    main.addEventListener('pointerup', releasePointer);
+    main.addEventListener('pointercancel', releasePointer);
+    main.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); centerMain(); }
+    });
+
+    function stagePointerMove(e) {
+      var r = stage.getBoundingClientRect();
+      tilt.tx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2, -1, 1);
+      tilt.ty = clamp(((e.clientY - r.top) / r.height - 0.5) * 2, -1, 1);
+    }
+    stage.addEventListener('pointermove', stagePointerMove);
+    stage.addEventListener('pointerleave', function () { tilt.tx = 0; tilt.ty = 0; });
+
+    function step() {
+      tilt.x = lerp(tilt.x, tilt.tx, 0.07);
+      tilt.y = lerp(tilt.y, tilt.ty, 0.07);
+      var targetX, targetY, k, d;
+      if (st.dragging) {
+        targetX = st.tx; targetY = st.ty; k = 0.24; d = 0.72;
+      } else {
+        targetX = tilt.x * 12; targetY = tilt.y * 10; k = 0.075; d = 0.84;
+      }
+      st.vx = (st.vx + (targetX - st.x) * k) * d;
+      st.vy = (st.vy + (targetY - st.y) * k) * d;
+      st.x += st.vx; st.y += st.vy;
+      st.vrot = (st.vrot + st.vx * 0.012) * 0.92;
+      st.rot += st.vrot;
+      var speed = Math.hypot(st.vx, st.vy);
+      var stretch = Math.min(1.7, speed * 0.055);
+      var sx = 1 + stretch * 0.55;
+      var sy = 1 - stretch * 0.36;
+      main.style.transform = 'translate3d(' + st.x.toFixed(2) + 'px,' + st.y.toFixed(2) + 'px,0) rotate(' + st.rot.toFixed(2) + 'deg) scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')';
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  })();
+
+  /* ---------- Main rAF ---------- */
+  function frame() {
+    var y = window.pageYOffset || docEl.scrollTop || 0;
+
+    /* progress bar */
+    if (progressEl) {
+      progressEl.style.transform = 'scaleX(' + clamp(y / docHeight, 0, 1).toFixed(4) + ')';
+    }
+
+    /* nav state */
+    if (nav) nav.classList.toggle('solid', y > 30);
+
+    /* current section */
+    var probe = y + vh * 0.48;
+    var currentId = 'hero';
+    for (var i = 0; i < sections.length; i++) {
+      var sec = sections[i];
+      if (sec && sec.offsetTop <= probe) currentId = sectionIds[i];
+    }
+    navLinksAll.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('data-sec') === currentId);
+    });
+    dotItems.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('data-sec') === currentId);
+    });
+
+    /* dark nav over dark scenes */
+    var dark = false;
+    darkEls.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top <= 64 && r.bottom > 64) dark = true;
+    });
+    if (nav) nav.classList.toggle('on-dark', dark);
+    if (dots) dots.classList.toggle('on-dark', dark);
+
+    /* pinned scenes */
+    if (!flat) {
+      pointer.x = lerp(pointer.x, pointer.active ? pointer.tx : 0, 0.08);
+      pointer.y = lerp(pointer.y, pointer.active ? pointer.ty : 0, 0.08);
+
+      smooth.hero = lerp(smooth.hero, rawProgress(heroSec), 0.12);
+      smooth.origin = lerp(smooth.origin, rawProgress(originSec), 0.14);
+      smooth.recipe = lerp(smooth.recipe, rawProgress(recipeSec), 0.14);
+
+      heroP = smooth.hero; originP = smooth.origin; recipeP = smooth.recipe;
+      applyHero(heroP);
+      applyOrigin(originP);
+      applyRecipe(recipeP);
+    }
+
+    /* custom cursor */
+    if (finePointer && cursor && cursor.style.opacity === '1') {
+      cursorX = lerp(cursorX, cursorTX, 0.22);
+      cursorY = lerp(cursorY, cursorTY, 0.22);
+      cursor.style.transform = 'translate3d(' + cursorX.toFixed(1) + 'px,' + cursorY.toFixed(1) + 'px,0)';
+    }
+
+    requestAnimationFrame(frame);
+  }
+  measure();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
