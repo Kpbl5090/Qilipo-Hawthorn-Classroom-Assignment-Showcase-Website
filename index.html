@@ -37,6 +37,24 @@ svg{display:block}
 /* ---------- Fixed UI ---------- */
 .progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:300;pointer-events:none}
 .progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),#f0a35e);transform-origin:left;transform:scaleX(0)}
+
+/* ---------- Page-turn transition ---------- */
+html{scrollbar-gutter:stable}
+html.is-transitioning{overflow:hidden}
+.page-turn{position:fixed;inset:0;z-index:600;display:flex;align-items:center;justify-content:center;background:radial-gradient(700px 520px at 50% 42%,rgba(215,0,28,.36),rgba(60,0,10,.08) 48%,transparent 72%),#050506;transform:translate3d(0,100%,0);visibility:hidden;pointer-events:none;will-change:transform}
+.page-turn.is-active{visibility:visible;pointer-events:auto}
+.page-turn.is-in{transform:translate3d(0,0,0);transition:transform .52s cubic-bezier(.77,0,.18,1)}
+.page-turn.is-out{transform:translate3d(0,-100%,0);transition:transform .62s cubic-bezier(.77,0,.18,1)}
+.page-turn-inner{display:flex;flex-direction:column;align-items:center;gap:10px;color:#f5f5f7;opacity:0;transform:translateY(14px);transition:opacity .35s ease .08s,transform .45s var(--ease) .08s}
+.page-turn.is-in .page-turn-inner{opacity:1;transform:none}
+.page-turn.is-out .page-turn-inner{opacity:0;transform:translateY(-12px);transition:opacity .25s ease,transform .35s var(--ease)}
+.page-turn .page-turn-mark{width:38px;height:38px;color:#f5f5f7}
+.page-turn .page-turn-mark .mark-dot{fill:#ff5a45}
+.page-turn-word{font-size:19px;font-weight:700;letter-spacing:.02em}
+.page-turn-line{width:120px;height:2px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden;margin-top:4px}
+.page-turn-line i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),#f0a35e);transform-origin:left;transform:scaleX(.2)}
+.page-turn.is-in .page-turn-line i{transform:scaleX(1);transition:transform .5s var(--ease) .05s}
+
 /* ---------- Topbar ---------- */
 .topbar{
   position:sticky;top:0;z-index:100;
@@ -277,6 +295,9 @@ svg{display:block}
 .footer-meta{padding-top:18px;line-height:1.75}
 .footer-meta p+p{margin-top:6px}
 .footer-copy{margin-top:14px;color:#a1a1a6}
+.footer-notice{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:16px;padding:13px 18px;margin-bottom:22px;font-size:13px;line-height:1.7;color:var(--ink-2)}
+.footer-notice strong{color:var(--ink);font-size:13.5px;white-space:nowrap}
+.footer-notice a{color:var(--red);border-bottom:1px solid rgba(215,0,28,.25)}
 
 /* ---------- Detail pages ---------- */
 .view--detail{background:var(--bg-soft)}
@@ -403,6 +424,11 @@ svg{display:block}
 .landing-scroll:hover{color:var(--ink)}
 .landing-scroll .mouse{border-color:rgba(0,0,0,.28)}
 .landing-scroll .mouse i{background:var(--ink)}
+.landing-note{position:absolute;left:clamp(20px,5vw,72px);bottom:18px;z-index:3;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.07);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:12px;color:var(--ink-2);letter-spacing:.02em;pointer-events:none}
+.landing-note::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);flex:none}
+@media (max-width:860px){
+  .landing-note{position:relative;left:auto;bottom:auto;display:flex;width:fit-content;margin:14px auto 0;text-align:center;font-size:12px;white-space:normal}
+}
 @media (max-width:860px){
   .landing{min-height:0;display:block;padding:26px 20px 34px;overflow:visible}
   .landing-word{font-size:min(46vw,360px)}
@@ -600,6 +626,13 @@ html.flat [data-reveal]{opacity:1!important;transform:none!important}
 <body data-page="landing">
 
 <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+<div class="page-turn" id="pageTurn" aria-hidden="true">
+  <div class="page-turn-inner">
+    <svg class="brand-mark page-turn-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24.5C7.5 23 10 17.5 13.8 14.2c2.2-1.9 4.5-2.1 6.8-.4 2.7 2 4.5 5.8 8.4 8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle class="mark-dot" cx="22.5" cy="8.5" r="4"/></svg>
+    <span class="page-turn-word">七里坡山楂</span>
+    <span class="page-turn-line"><i></i></span>
+  </div>
+</div>
 
 <header class="topbar" id="topbar">
   <div class="topbar-inner">
@@ -656,6 +689,7 @@ html.flat [data-reveal]{opacity:1!important;transform:none!important}
           </div>
         </div>
       </div>
+      <p class="landing-note">课堂作业 · 非商业用途 · 如涉侵权请联系删除</p>
       <a class="landing-scroll" href="#/home" aria-label="进入网站">
         <span class="mouse"><i></i></span>
         <span>向下滑动 · 进入七里坡</span>
@@ -1138,6 +1172,10 @@ html.flat [data-reveal]{opacity:1!important;transform:none!important}
 
 <footer class="site-footer">
   <div class="shell">
+    <div class="footer-notice">
+      <strong>课堂作业 · 非商业用途</strong>
+      <span>本网站为课堂作业／学习展示项目，不用于任何商业用途。页面图片与资料整理自公开报道、网络素材，版权归原作者所有；如涉侵权，请通过 <a href="https://github.com/Kpbl5090/qlp-wnagzhan/issues" target="_blank" rel="noopener">GitHub Issues</a> 联系，我们会立即删除相关内容。</span>
+    </div>
     <div class="footer-top">
       <div class="footer-brand">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24.5C7.5 23 10 17.5 13.8 14.2c2.2-1.9 4.5-2.1 6.8-.4 2.7 2 4.5 5.8 8.4 8.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle class="mark-dot" cx="22.5" cy="8.5" r="4"/></svg>
@@ -1236,15 +1274,18 @@ html.flat [data-reveal]{opacity:1!important;transform:none!important}
   else if (mqMobile.addListener) mqMobile.addListener(setFlat);
   setFlat();
 
-  /* ---------- Hash routing ---------- */
+  /* ---------- Hash routing + page-turn transition ---------- */
   var current = null;
+  var transitioning = false;
+  var pendingRoute = null;
+  var pageTurn = document.getElementById('pageTurn');
+  var TURN_IN = 520, TURN_OUT = 620;
   function parseHash() {
     var h = (location.hash || '').replace(/^#\/?/, '').replace(/\/+$/, '').split('?')[0];
     return titles.hasOwnProperty(h) ? h : 'landing';
   }
-  function show(name) {
+  function swapView(name) {
     if (!titles.hasOwnProperty(name)) name = 'landing';
-    if (current === name) return;
     current = name;
     views.forEach(function (v) { v.hidden = v.getAttribute('data-view') !== name; });
     navLinks.forEach(function (a) {
@@ -1257,8 +1298,31 @@ html.flat [data-reveal]{opacity:1!important;transform:none!important}
     document.body.setAttribute('data-page', name);
     window.scrollTo(0, 0);
   }
-  window.addEventListener('hashchange', function () { show(parseHash()); });
-  show(parseHash());
+  function navigateTo(name) {
+    if (!titles.hasOwnProperty(name)) name = 'landing';
+    if (name === current) return;
+    if (reduceMotion || !pageTurn) { swapView(name); return; }
+    if (transitioning) { pendingRoute = name; return; }
+    transitioning = true;
+    document.documentElement.classList.add('is-transitioning');
+    pageTurn.classList.add('is-active');
+    void pageTurn.offsetWidth;
+    pageTurn.classList.add('is-in');
+    window.setTimeout(function () {
+      swapView(name);
+      pageTurn.classList.add('is-out');
+      window.setTimeout(function () {
+        pageTurn.classList.remove('is-active', 'is-in', 'is-out');
+        document.documentElement.classList.remove('is-transitioning');
+        transitioning = false;
+        var next = pendingRoute;
+        pendingRoute = null;
+        if (next && next !== current) navigateTo(next);
+      }, TURN_OUT);
+    }, TURN_IN);
+  }
+  window.addEventListener('hashchange', function () { navigateTo(parseHash()); });
+  swapView(parseHash());
 
   /* ---------- Reveal on scroll ---------- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
